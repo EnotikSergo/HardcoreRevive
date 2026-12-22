@@ -5,7 +5,6 @@
   "mixins": [
     "BlockOnPlacedMixin",
     "PrimaryLevelDataAccessor",
-    "ScreenAccessor",
     "ChunkMapAccessor",
     "ServerChunkCacheAccessor"
   ],
@@ -16,6 +15,7 @@
     "requireAnnotations": true
   },
   "client": [
+    "ScreenAccessor",
     "ClientWorldPropertiesMixin",
     "DeathScreenMixin"
   ]

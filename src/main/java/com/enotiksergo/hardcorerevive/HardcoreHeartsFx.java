@@ -3,9 +3,8 @@ package com.enotiksergo.hardcorerevive;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
@@ -74,7 +73,7 @@ public final class HardcoreHeartsFx {
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, HUD_ID, HardcoreHeartsFx::render);
     }
 
-    private static void render(GuiGraphicsExtractor ctx, DeltaTracker tickCounter) {
+    private static void render(GuiGraphicsExtractor ctx) {
         if (!active) return;
 
         var mc = Minecraft.getInstance();
@@ -104,7 +103,7 @@ public final class HardcoreHeartsFx {
             boolean isHalf = (i == fullHearts) && half;
 
             long heartStart = startMs + (long) order * STAGGER_MS;
-            float localT = Mth.clamp((now - heartStart) / (float) FADE_MS, 0f, 1f);
+            float localT = Math.clamp((now - heartStart) / (float) FADE_MS, 0f, 1f);
             float smooth = easeInOutCubic(localT);
 
             float alphaHC = 1f - smooth;
@@ -143,7 +142,7 @@ public final class HardcoreHeartsFx {
                 ? (half ? TEX_HC_HALF : TEX_HC_FULL)
                 : (half ? TEX_HALF    : TEX_FULL);
 
-        final int a    = Mth.clamp(Math.round(alpha * 255f), 0, 255);
+        final int a    = Math.clamp(Math.round(alpha * 255f), 0, 255);
         final int argb = ARGB.color(a, 0xFFFFFF);
 
         final float cx = x + 4.5f;
@@ -159,7 +158,7 @@ public final class HardcoreHeartsFx {
         }
 
         ctx.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 tex,
                 x, y,
                 0, 0,
